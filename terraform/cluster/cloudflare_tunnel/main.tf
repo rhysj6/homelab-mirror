@@ -98,7 +98,7 @@ resource "kubernetes_deployment_v1" "cloudflared" {
         }
         container {
           name  = "cloudflared"
-          image = "cloudflare/cloudflared:2026.10.3"
+          image = "cloudflare/cloudflared:2026.11.0"
           env_from {
             secret_ref {
               name = kubernetes_secret_v1.tunnel_secret.metadata[0].name
