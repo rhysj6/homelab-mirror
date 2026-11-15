@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/gruntwork-io/terratest v1.0.1
-	github.com/infisical/go-sdk v0.9.0
+	github.com/infisical/go-sdk v0.9.1
 	k8s.io/apimachinery v0.37.2
 	k8s.io/client-go v0.37.2
 )
