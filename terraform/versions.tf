@@ -39,7 +39,7 @@ terraform {
     }
     authentik = {
       source  = "goauthentik/authentik"
-      version = "2026.8.0"
+      version = "2026.8.2"
     }
     netbox = {
       source  = "e-breuninger/netbox"
