@@ -27,7 +27,7 @@ terraform {
     }
     infisical = {
       source  = "Infisical/infisical"
-      version = "0.20.16"
+      version = "0.20.18"
     }
     talos = {
       source  = "siderolabs/talos"
