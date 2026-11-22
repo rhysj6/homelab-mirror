@@ -84,6 +84,5 @@ resource "netbox_interface" "backup_server" {
 resource "netbox_ip_address" "backup_server" {
   ip_address   = "10.10.2.5/24"
   status       = "active"
-  interface_id = netbox_interface.backup_server.id
-  object_type  = "virtualization.vminterface"
+  virtual_machine_interface_id = netbox_virtual_machine_interface.backup_server.id
 }
