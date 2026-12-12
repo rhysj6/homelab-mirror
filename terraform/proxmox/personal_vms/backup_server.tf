@@ -1,7 +1,7 @@
 resource "proxmox_virtual_environment_vm" "backup_server" {
   vm_id       = 302
   name        = "backup-server"
-  description = "Open media vault and proxmox backup server \nManaged by Terraform"
+  description = "NAS and proxmox backup server \nManaged by Terraform"
   node_name   = local.node_name
 
   cpu {
@@ -76,7 +76,7 @@ resource "netbox_virtual_machine" "backup_server" {
   name       = "backup-server"
 }
 
-resource "netbox_interface" "backup_server" {
+resource "netbox_virtual_machine_interface" "backup_server" {
   name               = "eth0"
   virtual_machine_id = netbox_virtual_machine.backup_server.id
 }
