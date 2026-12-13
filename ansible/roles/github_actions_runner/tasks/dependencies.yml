@@ -1,3 +1,9 @@
+- name: Kubernetes dependencies
+  ansible.builtin.include_tasks: kubernetes.yml
+
+- name: Install Terraform
+  ansible.builtin.include_tasks: terraform.yml
+
 - name: Install apt dependencies
   ansible.builtin.apt:
     name:
@@ -32,9 +38,3 @@
     mode: '0644'
     owner: "{{ github_actions_runner_user }}"
     group: "{{ github_actions_runner_user }}"
-
-- name: Kubernetes dependencies
-  ansible.builtin.include_tasks: kubernetes.yml
-
-- name: Install Terraform
-  ansible.builtin.include_tasks: terraform.yml
