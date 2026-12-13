@@ -1,0 +1,53 @@
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+    image: ${installer_image}
+provisioning:
+    diskSelector:
+        match: disk.size >= 125u * GB
+    wipe: true
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: ${hostname}
+auto: off
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: eth0
+selector:
+    match: true # as there is a single link only, we can match it this way
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: eth0
+addresses:
+    - address: ${ip}/${subnet_size}
+routes:
+    - gateway: ${gateway}
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+    - address: ${dns_server}
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+%{ if control_plane ~}
+  node.kubernetes.io/exclude-from-external-load-balancers:
+    $patch: delete
+%{ endif ~}
+%{ if storage_enabled ~}
+  storage_enabled: true
+%{ endif ~}
+taints:
+%{ if control_plane ~}
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
+%{ endif ~}
