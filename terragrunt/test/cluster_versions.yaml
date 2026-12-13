@@ -1,5 +1,5 @@
 # renovate: datasource=github-releases depName=siderolabs/talos
 talos: v1.14.8
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-kubernetes: 1.37.0
+kubernetes: 1.37.4
 applied_kubernetes_version: 1.37.0
