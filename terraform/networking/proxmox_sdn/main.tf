@@ -1,5 +1,5 @@
 data "netbox_asn" "proxmox_evpn_asn" {
-  tag = "proxmox-evpn"
+  tag_slug = "proxmox-evpn"
 }
 
 resource "proxmox_sdn_controller_evpn" "main" {

@@ -31,11 +31,10 @@ resource "netbox_prefix" "gh_client_main" {
 }
 
 resource "netbox_ip_address" "gh_client_main_gateway" {
-  ip_address   = "10.1.1.1/24"
-  description  = "GH Client Main Gateway"
-  interface_id = netbox_device_interface.opnsense_lan.id
-  object_type  = "dcim.interface"
-  status       = "active"
+  ip_address          = "10.1.1.1/24"
+  description         = "GH Client Main Gateway"
+  device_interface_id = netbox_device_interface.opnsense_lan.id
+  status              = "active"
 }
 
 resource "netbox_vlan" "client_iot" {
@@ -57,9 +56,8 @@ resource "netbox_prefix" "gh_client_iot" {
 }
 
 resource "netbox_ip_address" "gh_client_iot_gateway" {
-  ip_address   = "10.1.4.1/24"
-  description  = "GH Client IOT Gateway"
-  interface_id = netbox_device_interface.opnsense_lan.id
-  object_type  = "dcim.interface"
-  status       = "active"
+  ip_address          = "10.1.4.1/24"
+  description         = "GH Client IOT Gateway"
+  device_interface_id = netbox_device_interface.opnsense_lan.id
+  status              = "active"
 }
