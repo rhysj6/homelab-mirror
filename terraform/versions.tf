@@ -11,7 +11,7 @@ terraform {
     }
     minio = {
       source  = "aminueza/minio"
-      version = "3.49.0"
+      version = "3.50.0"
     }
     b2 = {
       source  = "Backblaze/b2"
