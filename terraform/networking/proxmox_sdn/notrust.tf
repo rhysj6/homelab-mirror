@@ -1,25 +1,19 @@
+data "netbox_vlan" "notrust" {
+  name = "No Trust"
+}
+
+data "netbox_prefix" "notrust" {
+  vlan_id = data.netbox_vlan.notrust.id
+}
+
 resource "proxmox_sdn_vnet" "notrust" {
   id    = "notrust"
-  zone  = proxmox_sdn_zone_evpn.main.id
-  alias = "Third part DMZ"
-  tag   = 1910
+  zone  = proxmox_sdn_zone_vlan.main.id
+  alias = "Third party DMZ"
+  tag   = data.netbox_vlan.notrust.vid
 }
 
 resource "proxmox_sdn_subnet" "notrust" {
-  cidr    = "10.48.17.0/24"
+  cidr    = data.netbox_prefix.notrust.prefix
   vnet    = proxmox_sdn_vnet.notrust.id
-  gateway = "10.48.17.2"
-}
-
-resource "netbox_prefix" "notrust" {
-  prefix      = proxmox_sdn_subnet.notrust.cidr
-  status      = "active"
-  description = "GH notrust"
-}
-
-resource "netbox_ip_address" "notrust_gw" {
-  ip_address  = "10.48.17.2/24"
-  description = "GH notrust Gateway"
-  role        = "vip"
-  status      = "active"
 }

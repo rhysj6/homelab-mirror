@@ -35,4 +35,23 @@ resource "netbox_ip_address" "temple_gw" {
   device_interface_id = netbox_device_interface.opnsense_lan.id
   status              = "active"
 }
+
+
+resource "netbox_vlan" "notrust" {
+  vid  = 1910
+  name = "No Trust"
+}
+
+resource "netbox_prefix" "notrust" {
+  prefix      = "10.48.17.0/24"
+  status      = "active"
+  description = "No Trust"
+  vlan_id     = netbox_vlan.notrust.id
+}
+
+resource "netbox_ip_address" "notrust_gw" {
+  ip_address          = "10.48.17.1/24"
+  description         = "No Trust Gateway"
+  device_interface_id = netbox_device_interface.opnsense_lan.id
+  status              = "active"
 }
