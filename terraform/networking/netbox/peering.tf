@@ -15,15 +15,3 @@ resource "netbox_asn" "gh_asn" {
   description = "GH opnsense ASN"
   comments    = "GH ASN for peering with internal networks."
 }
-
-resource "netbox_tag" "proxmox_evpn" {
-  name        = "proxmox-evpn"
-  description = "Tag for Proxmox EVPN-related objects."
-}
-
-resource "netbox_asn" "proxmox_evpn_asn" {
-  asn         = 64990
-  rir_id      = netbox_rir.internal.id
-  description = "Proxmox EVPN ASN"
-  tags        = [netbox_tag.proxmox_evpn.name]
-}
