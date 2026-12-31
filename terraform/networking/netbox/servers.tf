@@ -55,3 +55,23 @@ resource "netbox_ip_address" "notrust_gw" {
   device_interface_id = netbox_device_interface.opnsense_lan.id
   status              = "active"
 }
+
+# Legacy VLAN for Minio, will be decommed in the future
+resource "netbox_vlan" "minio" {
+  vid  = 13
+  name = "minio"
+}
+
+resource "netbox_prefix" "minio" {
+  prefix      = "10.10.0.136/29"
+  status      = "active"
+  description = "Minio - Legacy"
+  vlan_id     = netbox_vlan.minio.id
+}
+
+resource "netbox_ip_address" "minio_gw" {
+  ip_address          = "10.10.0.137/29"
+  description         = "Minio - Legacy Gateway"
+  device_interface_id = netbox_device_interface.opnsense_lan.id
+  status              = "active"
+}

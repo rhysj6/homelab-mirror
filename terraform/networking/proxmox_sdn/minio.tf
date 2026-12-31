@@ -1,21 +1,20 @@
-# Deprecated infra, needs replacing, but is in isolated vnet for now.
+# Deprecated infra, needs replacing, but is in isolated vlan for now.
+data "netbox_vlan" "minio" {
+  name = "minio"
+}
+
+data "netbox_prefix" "minio" {
+  vlan_id = data.netbox_vlan.minio.id
+}
 
 resource "proxmox_sdn_vnet" "minio" {
   id    = "minio"
-  zone  = proxmox_sdn_zone_evpn.main.id
+  zone  = proxmox_sdn_zone_vlan.main.id
   alias = "Minio"
-  tag   = 1412
+  tag   = data.netbox_vlan.minio.vid
 }
 
 resource "proxmox_sdn_subnet" "minio" {
-  cidr    = "10.10.0.136/29"
-  vnet    = proxmox_sdn_vnet.minio.id
-  gateway = "10.10.0.137"
+  cidr = data.netbox_prefix.minio.prefix
+  vnet = proxmox_sdn_vnet.minio.id
 }
-
-resource "netbox_prefix" "minio" {
-  prefix      = proxmox_sdn_subnet.minio.cidr
-  status      = "active"
-  description = "GH Minio"
-}
-
