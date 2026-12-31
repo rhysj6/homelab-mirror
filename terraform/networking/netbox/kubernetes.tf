@@ -15,8 +15,8 @@ resource "netbox_vlan" "redcliff" {
   name = "Redcliff"
   vid  = 40
   tags = [
-    netbox_tag.kubernetes.name,
-    netbox_tag.redcliff.name
+    netbox_tag.kubernetes.slug,
+    netbox_tag.redcliff.slug
   ]
 }
 
@@ -26,8 +26,8 @@ resource "netbox_prefix" "gh_redcliff" {
   description = "GH Redcliff - used for Redcliff kubernetes cluster nodes IPs."
   vlan_id     = netbox_vlan.redcliff.id
   tags = [
-    netbox_tag.kubernetes.name,
-    netbox_tag.redcliff.name
+    netbox_tag.kubernetes.slug,
+    netbox_tag.redcliff.slug
   ]
 }
 
@@ -42,8 +42,8 @@ resource "netbox_vlan" "test_k8s" {
   name = "test_k8s"
   vid  = 41
   tags = [
-    netbox_tag.kubernetes.name,
-    netbox_tag.test_k8s.name
+    netbox_tag.kubernetes.slug,
+    netbox_tag.test_k8s.slug
   ]
 }
 
@@ -53,8 +53,8 @@ resource "netbox_prefix" "gh_test_k8s" {
   description = "GH Test K8s - used for Test K8s kubernetes cluster nodes IPs."
   vlan_id     = netbox_vlan.test_k8s.id
   tags = [
-    netbox_tag.kubernetes.name,
-    netbox_tag.test_k8s.name
+    netbox_tag.kubernetes.slug,
+    netbox_tag.test_k8s.slug
   ]
 }
 

@@ -8,7 +8,7 @@ resource "netbox_prefix" "clients" {
   status      = "active"
   description = "Client infrastructure."
   tags = [
-    netbox_tag.client.name
+    netbox_tag.client.slug
   ]
 }
 
@@ -16,7 +16,7 @@ resource "netbox_vlan" "client_main" {
   name = "Client Main"
   vid  = 21
   tags = [
-    netbox_tag.client.name
+    netbox_tag.client.slug
   ]
 }
 
@@ -26,7 +26,7 @@ resource "netbox_prefix" "gh_client_main" {
   description = "GH Client Main - used for client infrastructure."
   vlan_id     = netbox_vlan.client_main.id
   tags = [
-    netbox_tag.client.name
+    netbox_tag.client.slug
   ]
 }
 
@@ -41,7 +41,7 @@ resource "netbox_vlan" "client_iot" {
   name = "Client IOT"
   vid  = 24
   tags = [
-    netbox_tag.client.name
+    netbox_tag.client.slug
   ]
 }
 
@@ -51,7 +51,7 @@ resource "netbox_prefix" "gh_client_iot" {
   description = "GH Client IOT - used for client infrastructure."
   vlan_id     = netbox_vlan.client_iot.id
   tags = [
-    netbox_tag.client.name
+    netbox_tag.client.slug
   ]
 }
 
