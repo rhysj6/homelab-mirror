@@ -34,13 +34,26 @@
       ],
       "enabled": true,
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "netboxcommunity/netbox"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-\\d+\\.(?<build>\\d+)\\.(?<revision>\\d+)$"
     }
   ],
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/(^|/)cluster_versions\\.yaml$/"],
-      "matchStrings": ["# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n\\s*[A-Za-z_][A-Za-z0-9_]*\\s*:\\s*[\"']?(?<currentValue>[^\\s\"'#]+)[\"']?"],
+      "managerFilePatterns": [
+        "/(^|/)cluster_versions\\.yaml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n\\s*[A-Za-z_][A-Za-z0-9_]*\\s*:\\s*[\"']?(?<currentValue>[^\\s\"'#]+)[\"']?"
+      ],
       "datasourceTemplate": "{{datasource}}",
       "depNameTemplate": "{{depName}}"
     }
