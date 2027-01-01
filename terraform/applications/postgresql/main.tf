@@ -18,7 +18,7 @@ resource "kubernetes_manifest" "cluster" {
         size         = "100Gi"
       }
       walStorage = {
-        size         = "20Gi"
+        size         = "40Gi"
         storageClass = "longhorn-local"
       }
       ephemeralVolumesSizeLimit = {
