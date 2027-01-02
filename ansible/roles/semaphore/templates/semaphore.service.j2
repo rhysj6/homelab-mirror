@@ -13,6 +13,7 @@ SyslogIdentifier=semaphore
 Restart=always
 Environment="PATH=/opt/semaphore/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 Environment="VIRTUAL_ENV=/opt/semaphore/venv"
+Environment=SEMAPHORE_TMP_PATH=/var/lib/semaphore/tmp
 
 [Install]
 WantedBy=multi-user.target
